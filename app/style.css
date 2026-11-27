@@ -1,0 +1,119 @@
+/* Valdoria Statistics — one stylesheet for the whole portal. System fonts
+   only, so the site loads nothing over the network. */
+:root {
+  --ink: #1c2b2b;
+  --muted: #5a6b6b;
+  --paper: #f7f5ef;
+  --card: #ffffff;
+  --teal: #0f4c4c;
+  --teal-deep: #0a3333;
+  --amber: #d9930d;
+  --amber-soft: #f6e3b8;
+  --line: #d9d4c5;
+  --good: #1e7d46;
+  --radius: 10px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+h1, h2, h3, .kpi-value, .brand-name, .main-nav a, button, input, select, th {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.masthead { background: var(--teal); color: #fff; }
+.masthead-inner {
+  max-width: 1080px; margin: 0 auto; padding: 18px 20px 0;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 18px;
+  justify-content: space-between;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark {
+  width: 46px; height: 46px; border-radius: 8px; background: var(--amber);
+  color: var(--teal-deep); font: 700 28px/46px "Segoe UI", sans-serif;
+  text-align: center;
+}
+.brand-name { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: .2px; }
+.brand-sub { margin: 0; font-size: 13px; color: #cfe3e0; }
+.main-nav { display: flex; flex-wrap: wrap; gap: 4px; }
+.main-nav a {
+  color: #dcebe8; text-decoration: none; font-size: 14px; font-weight: 600;
+  padding: 8px 11px; border-radius: 6px 6px 0 0;
+}
+.main-nav a:hover { background: rgba(255,255,255,.12); color: #fff; }
+.main-nav a.active { background: var(--paper); color: var(--teal-deep); }
+.tagline {
+  max-width: 1080px; margin: 0 auto; padding: 10px 20px 14px;
+  font-size: 14px; color: #cfe3e0; font-style: italic;
+}
+.view { max-width: 1080px; margin: 0 auto; padding: 24px 20px 8px; }
+.view h1 { font-size: 30px; margin: 0 0 4px; color: var(--teal-deep); }
+.lede { color: var(--muted); margin: 0 0 20px; max-width: 72ch; }
+.view h2 { font-size: 19px; color: var(--teal-deep); margin: 26px 0 10px; }
+.view h3 { font-size: 16px; margin: 0 0 6px; }
+.source-note { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 0 0 8px;
+}
+.kpi {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 14px 16px;
+}
+.kpi-label { font-size: 12px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); margin: 0 0 4px; font-family: "Segoe UI", sans-serif; }
+.kpi-value { font-size: 27px; font-weight: 700; color: var(--teal-deep); margin: 0; }
+.kpi-delta { font-size: 13px; margin: 2px 0 0; }
+.kpi-delta.up { color: var(--good); }
+.kpi-delta.down { color: #a33c1e; }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 18px 20px; margin: 0 0 16px;
+}
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.two-col .card { margin-bottom: 0; }
+.chart { width: 100%; height: auto; display: block; }
+.chart-label { font-size: 12px; fill: var(--muted); font-family: "Segoe UI", sans-serif; }
+.chart-value { font-size: 12px; fill: var(--ink); font-weight: 600; font-family: "Segoe UI", sans-serif; }
+table.data { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.data th, table.data td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+table.data th {
+  background: var(--teal); color: #fff; font-size: 13px; cursor: pointer;
+  white-space: nowrap; user-select: none;
+}
+table.data th:hover { background: var(--teal-deep); }
+table.data td.num, table.data th.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.data tr:nth-child(even) td { background: #f2efe4; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 14px; }
+.toolbar label { font-family: "Segoe UI", sans-serif; font-size: 14px; font-weight: 600; }
+.toolbar input, .toolbar select {
+  font-size: 14px; padding: 8px 10px; border: 1px solid var(--line);
+  border-radius: 6px; background: #fff; color: var(--ink);
+}
+.toolbar input { min-width: 240px; }
+.pill {
+  display: inline-block; background: var(--amber-soft); color: #6d4d05;
+  border-radius: 999px; padding: 2px 10px; font-size: 12px;
+  font-family: "Segoe UI", sans-serif; font-weight: 600;
+}
+.release-list { margin: 0; padding-left: 20px; }
+.release-list li { margin: 6px 0; }
+.release-list .date { color: var(--muted); font-size: 13px; }
+.site-footer {
+  max-width: 1080px; margin: 18px auto 0; padding: 16px 20px 28px;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 13px;
+}
+.callout {
+  border-left: 4px solid var(--amber); background: #fdf6e3;
+  padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 0 0 16px;
+}
+@media (max-width: 760px) {
+  .kpi-grid { grid-template-columns: 1fr 1fr; }
+  .two-col { grid-template-columns: 1fr; }
+  .view h1 { font-size: 24px; }
+  .main-nav a { padding: 7px 8px; font-size: 13px; }
+  .toolbar input { min-width: 0; flex: 1; }
+  table.data { font-size: 13px; }
+}
